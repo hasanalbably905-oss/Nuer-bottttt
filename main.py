@@ -9,7 +9,7 @@ TOKEN = 'MTU3ODQ4MTgzNzg4MDM4NTU1Ng.GgfneN.7MD92Hx21bjUtJ3jfCG3UsjHpTrSHxIPsxvmC
 GUILD_ID = '1578480048824918108'
 
 intents = discord.Intents.all()
-bot = commands.Bot(command_prefix='!', intents=intents)
+bot = commands.Bot(command_prefix='؟', intents=intents)
 
 @bot.event
 async def on_ready():
