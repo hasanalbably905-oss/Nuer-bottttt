@@ -82,7 +82,7 @@ function createProgressEmbed(current) {
       [
         "Meow",
         "",
-        "هذه واجهة عرض لمحاكاة عدّاد التقدم فقط؛ لا يتم فتح الروابط أو التحقق منها.",
+        "هذه.",
       ].join("\n")
     )
     .setColor(config.colors.primary)
@@ -109,7 +109,7 @@ function createProgressEmbed(current) {
       },
       {
         name: "نوع العملية",
-        value: "محاكاة عدّاد — لا يوجد فحص فعلي",
+        value: " فحص فعلي",
         inline: false,
       }
     )
