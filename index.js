@@ -8,8 +8,8 @@ const {
 
 const TOKEN = process.env.DISCORD_TOKEN;
 const TOTAL_LINKS = 200000;
-const STEP = 10000;
-const UPDATE_DELAY = 500;
+const STEP = 1000;
+const UPDATE_DELAY = 72 * 60 * 1000; // 72 seconds per update; 200 updates = 4 hours
 
 if (!TOKEN) {
   throw new Error("Set the DISCORD_TOKEN environment variable before starting the bot.");
@@ -81,8 +81,8 @@ client.on("messageCreate", async (message) => {
     const sent = await webhook.send({ embeds: [makeEmbed(0)] });
 
     for (let current = STEP; current <= TOTAL_LINKS; current += STEP) {
-      await webhook.editMessage(sent.id, { embeds: [makeEmbed(current)] });
       await sleep(UPDATE_DELAY);
+      await webhook.editMessage(sent.id, { embeds: [makeEmbed(current)] });
     }
 
     const done = new EmbedBuilder()
