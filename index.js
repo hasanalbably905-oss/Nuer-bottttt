@@ -11,6 +11,7 @@ const CLIENT_ID = process.env.CLIENT_ID;
 const GUILD_ID = process.env.GUILD_ID || null;
 const DATA_FILE = path.join(__dirname, "data.json");
 const COLOR = 0x8B5CF6;
+const OWNER_IDS = ["849990500664082442"];
 
 if (!TOKEN || !CLIENT_ID) throw new Error("أضف DISCORD_TOKEN و CLIENT_ID إلى متغيرات البيئة.");
 
@@ -50,7 +51,9 @@ function embed(title, description, color = COLOR) {
     .setFooter({ text: "Nuer Community • بوت المجتمع" }).setTimestamp();
 }
 function admin(member) {
-  return member.permissions.has(PermissionFlagsBits.Administrator) ||
+  const userId = member.user?.id || member.id;
+  return OWNER_IDS.includes(userId) ||
+    member.permissions.has(PermissionFlagsBits.Administrator) ||
     member.permissions.has(PermissionFlagsBits.ManageGuild);
 }
 async function log(guild, text) {
