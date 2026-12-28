@@ -1,13 +1,13 @@
 {
-  "name": "nuer-bot",
-  "version": "1.0.0",
-  "description": "Discord webhook progress demo bot",
+  "name": "nuer-community-bot",
+  "version": "2.0.0",
+  "description": "بوت إدارة مجتمع Discord باللغة العربية",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
     "discord.js": "^14.19.3"
