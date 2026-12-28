@@ -1,7 +1,7 @@
 const {
   Client, GatewayIntentBits, Partials, EmbedBuilder, ActionRowBuilder,
   ButtonBuilder, ButtonStyle, SlashCommandBuilder, PermissionFlagsBits,
-  ChannelType, REST, Routes
+  ChannelType, REST, Routes, ActivityType
 } = require("discord.js");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -133,6 +133,10 @@ async function registerCommands() {
 }
 
 client.once("ready", async () => {
+  client.user.setPresence({
+    status: "online",
+    activities: [{ name: "🐱 قطط • Dev by : X7", type: ActivityType.Watching }]
+  });
   console.log("Nuer Bot يعمل الآن: " + client.user.tag);
   try { await registerCommands(); }
   catch (error) { console.error("فشل تسجيل الأوامر:", error); }
