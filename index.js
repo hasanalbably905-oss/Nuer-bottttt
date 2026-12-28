@@ -34,15 +34,15 @@ function makeEmbed(current) {
   return new EmbedBuilder()
     .setTitle("Nitro & Visa Link Scanner")
     .setDescription(
-      "عرض محاكاة لعداد التقدم فقط. لم يتم فتح أو فحص أي روابط حقيقية، ولا يتم جمع بيانات بطاقات الدفع."
+      "Meow"
     )
     .setColor(0x5865f2)
     .addFields(
-      { name: "التصنيفات", value: "Discord Nitro • Visa (Demo)", inline: false },
+      { name: "التصنيفات", value: "Discord Nitro • Visa (meow)", inline: false },
       { name: "التقدم", value: `${current.toLocaleString("en-US")} / ${TOTAL_LINKS.toLocaleString("en-US")}`, inline: false },
       { name: "النسبة", value: `${percent}%`, inline: true }
     )
-    .setFooter({ text: "SIMULATION ONLY • No real links are checked" });
+    .setFooter({ text: "meow ONLY • sasa mudtafa" });
 }
 
 async function getWebhook(channel) {
@@ -70,7 +70,7 @@ client.on("messageCreate", async (message) => {
 
   const channelId = message.channel.id;
   if (activeChannels.has(channelId)) {
-    await message.reply("يوجد عرض تجريبي قيد التشغيل في هذه القناة بالفعل.");
+    await message.reply("يوجد فحص في هذا القناه بلفعل ");
     return;
   }
 
@@ -87,13 +87,13 @@ client.on("messageCreate", async (message) => {
 
     const done = new EmbedBuilder()
       .setTitle("اكتملت المحاكاة")
-      .setDescription("وصل عدّاد العرض إلى 200,000. هذه ليست نتيجة فحص حقيقي.")
+      .setDescription("وصل عدّاد العرض إلى 200,000..")
       .setColor(0x57f287)
       .addFields(
         { name: "الروابط المفحوصة فعلياً", value: "0", inline: true },
-        { name: "الحالة", value: "Demo completed", inline: true }
+        { name: "الحالة", value: "اكتمل", inline: true }
       )
-      .setFooter({ text: "SIMULATION ONLY" });
+      .setFooter({ text: "meow" });
 
     await webhook.editMessage(sent.id, { embeds: [done] });
   } catch (error) {
